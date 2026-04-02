@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #0a0e17;
+  --color-primary: #00f2fe;
+  --color-secondary: #4facfe;
+  --color-accent: #ff0055;
+  --color-text: #ffffff;
+  --color-text-dim: #a0a0a0;
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Theme CopilotKit UI to match project aesthetics */
+.copilotKitPopup,
+[class*="copilotKit"] {
+  --copilot-kit-primary-color: #00f2fe !important;
+  --copilot-kit-background-color: #0d1626 !important;
+}
+
+/* Force CopilotKit text to be more readable against the new dark background */
+.copilotKitPopup *,
+[class*="copilotKit"] * {
+  color: #e0e0e0 !important;
+}
+
+/* Specific overrides for Copilot buttons and headers */
+[class*="copilotKitLabel"] {
+  color: #00f2fe !important;
+  font-weight: bold !important;
+}
+
+[class*="copilotKitHeader"] {
+  background: rgba(13, 22, 38, 0.95) !important;
+  border-bottom: 1px solid rgba(0, 242, 254, 0.3) !important;
+}
+
+[class*="copilotKitButton"] {
+  background-color: #00f2fe !important;
+  color: #000000 !important;
+}
+
+[class*="copilotKitButton"] * {
+  color: #000000 !important;
+}
+
+/* Make messages look like glass cards */
+[class*="copilotKitMessage"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  margin-bottom: 8px !important;
+}
